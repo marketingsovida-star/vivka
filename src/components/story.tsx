@@ -315,12 +315,12 @@ export function Story({ p }: { p: Produto }) {
       alt={
         energy
           ? ({
-              "energy-dois-potes":
-                "Dois potes de suplementos, duas colheres medidoras e um copo de água na bancada",
-              "energy-bancada":
+              "energy-fim-do-expediente":
+                "Dois potes de suplementos, uma colher medidora e um copo de água na bancada",
+              "energy-antes-de-sair":
                 "Vivka Energy Boost ao lado de um copo com a bebida laranja na bancada",
-              "energy-pos-treino":
-                "Atleta sorrindo após o treino com toalha no ombro e coqueteleira vazia na mão",
+              "energy-pausa-no-banco":
+                "Atleta sorrindo após o treino com toalha no ombro e coqueteleira vazia ao lado no banco",
             }[String(n)] ?? "")
           : control && typeof n === "number"
             ? [
@@ -510,7 +510,7 @@ export function Story({ p }: { p: Produto }) {
             <blockquote>{d.note}</blockquote>
           </div>
           {energy ? (
-            photo("energy-dois-potes")
+            photo("energy-fim-do-expediente")
           ) : night ? (
             <NightRhythm />
           ) : (
@@ -676,7 +676,7 @@ export function Story({ p }: { p: Produto }) {
                 alt="Vivka Night"
               />
             ) : (
-              <figure className="counter">{photo("energy-bancada")}</figure>
+              <figure className="counter">{photo("energy-antes-de-sair")}</figure>
             )}
             {energy && (
               <table>
@@ -726,7 +726,7 @@ export function Story({ p }: { p: Produto }) {
           {energy && film(3)}
         </section>
         <section id="rotina" className="pair tint routine">
-          {photo(energy ? "energy-pos-treino" : 5)}
+          {photo(energy ? "energy-pausa-no-banco" : 5)}
           <div>
             {h(8)}
             {control
