@@ -55,7 +55,7 @@ const FAQS = [
 ];
 
 const DESCRIPTION =
-  "Vivka Control e Night: suplementos em pó para dois momentos do dia. Control para a vontade de doces à tarde, Night para noites melhores. Liberdade para o seu dia. Descanso para a sua noite.";
+  "Vivka Control, Night e Energy Boost. Para a sua tarde, para a sua noite e para o seu treino.";
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -69,7 +69,7 @@ const faqJsonLd = {
 
 export function HomePage() {
   useHead({
-    title: "Vivka — Control & Night | Liberdade para o seu dia. Descanso para a sua noite.",
+    title: "Vivka — Control, Night e Energy Boost",
     description: DESCRIPTION,
     path: "/",
     ogImage: "/og-image.jpg",
@@ -97,6 +97,7 @@ export function HomePage() {
         <BenefitStrip />
         <Produtos />
         <ProdutoNight />
+        <section className="mx-auto max-w-7xl px-6 py-16 md:px-10"><ProdutoRow produto={PRODUTOS["energy-boost"]} dark={false}/></section>
         <DiaENoite />
         <PharmaSection />
         <Momentos />
@@ -154,8 +155,7 @@ function Hero() {
               <span className="mark-noite">noite.</span>
             </h1>
             <p className="mt-7 max-w-lg text-base leading-7 text-vk-tinta/80 md:text-lg md:leading-8">
-              Control para a tarde, quando o doce chama. Night para a noite, quando é hora de descansar. Dois
-              suplementos em pó, com cada ativo apresentado pelo que é.
+              Control para a tarde, quando o doce chama. Night para a noite, quando é hora de descansar. <Link className="underline" to="/energy-boost">Vivka Energy Boost junta creatina e pré-treino no mesmo pote, sem cafeína.</Link>
             </p>
             <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
               <a href="#produtos" className={`group w-full sm:w-auto ${BTN.primary}`}>
@@ -252,7 +252,7 @@ function ProdutoNight() {
 
 function ProdutoRow({ produto, dark }: { produto: Produto; dark: boolean }) {
   const t = THEME[produto.id];
-  const MomentoIcon = produto.id === "control" ? Candy : MoonStar;
+  const MomentoIcon = produto.id === "control" ? Candy : produto.id === "night" ? MoonStar : Citrus;
   const c = dark
     ? {
         eyebrow: "text-vk-dourado",
@@ -287,8 +287,8 @@ function ProdutoRow({ produto, dark }: { produto: Produto; dark: boolean }) {
       <Reveal>
         <Link to={produto.slug} className={`block overflow-hidden rounded-3xl border ${c.imgBorder} shadow-[var(--shadow-card)]`}>
           <RevealImage
-            src={asset(produto.image)}
-            alt={produto.imageAlt}
+            src={asset("/story/"+produto.id+"0.webp")}
+            alt={"Vivka "+produto.nome}
             loading="lazy"
             wrapperClassName="w-full"
             className="aspect-[5/4] w-full object-cover"
@@ -340,9 +340,7 @@ function ProdutoRow({ produto, dark }: { produto: Produto; dark: boolean }) {
             Adquirir
             <ArrowRight className="h-5 w-5" aria-hidden="true" />
           </Link>
-          <span className={`text-sm ${c.meta}`}>
-            A partir de <strong className={c.title}>R$ {produto.precos[0].total}</strong>
-          </span>
+
         </div>
       </Reveal>
     </div>
