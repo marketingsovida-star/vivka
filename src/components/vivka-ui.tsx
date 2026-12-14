@@ -295,7 +295,7 @@ export function TrustStrip({ dark = false }: { dark?: boolean }) {
 }
 
 /* ---------- Rodapé (dourado sobre azul — expressão noturna) ---------- */
-export function Footer({ showPharmaEmail = false }: { showPharmaEmail?: boolean }) {
+export function Footer({ showPharmaEmail = false, showEnergy = false }: { showPharmaEmail?: boolean; showEnergy?: boolean }) {
   return (
     <footer className="relative overflow-hidden bg-vk-azul text-vk-creme">
       <img
@@ -350,6 +350,13 @@ export function Footer({ showPharmaEmail = false }: { showPharmaEmail?: boolean 
                   Vivka Night
                 </Link>
               </li>
+              {showEnergy && (
+                <li>
+                  <Link to="/energy-boost" className="transition-colors hover:text-vk-dourado">
+                    Vivka Energy Boost
+                  </Link>
+                </li>
+              )}
               <li>
                 <Link to="/pharma" className="transition-colors hover:text-vk-dourado">
                   Vivka Pharma

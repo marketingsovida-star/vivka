@@ -28,6 +28,7 @@ function ScrollManager() {
   return null;
 }
 
+function EnergyRedirect(){const {search,hash}=useLocation();return <Navigate replace to={{pathname:"/energy-boost",search,hash}}/>}
 export function App() {
   // basename segue a base do Vite ("/vivka/" no GitHub Pages, "/" em domínio próprio)
   return (
@@ -37,6 +38,7 @@ export function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/control" element={<ControlPage />} />
         <Route path="/night" element={<NightPage />} />
+        <Route path="/energy" element={<EnergyRedirect />} />
         <Route path="/energy-boost" element={<EnergyBoostPage />} />
         <Route path="/sac" element={<SacPage />} />
         <Route path="/loja" element={<LojaPage />} />

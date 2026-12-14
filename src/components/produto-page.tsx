@@ -1,3 +1,4 @@
+import {Story} from "./story";
 import { Check, Clock, MessageCircle } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Reveal } from "@/components/reveal";
@@ -6,6 +7,10 @@ import { type Produto, asset, AVISO_USO, BASE_URL } from "@/data/produtos";
 import { useHead } from "@/lib/head";
 
 export function ProdutoPage({ produto, detalharAtivos = false }: { produto: Produto; detalharAtivos?: boolean }) {
+  if (produto.id !== "night" || import.meta.env.MODE === "review" || import.meta.env.DEV) return <Story p={produto} />
+  return <Original produto={produto} detalharAtivos={detalharAtivos}/>
+}
+function Original({produto, detalharAtivos}: {produto: Produto; detalharAtivos:boolean}){
   const t = THEME[produto.id];
   const MomentoIcon = MOMENTO_ICONS[produto.momento];
   const precoInicial = produto.precos[0];
