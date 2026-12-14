@@ -225,6 +225,14 @@ export function Story({ p }: { p: Produto }) {
       },
     },
   });
+  const couponCode = "VIVKAVIP5";
+  const [unlocked, setUnlocked] = useState(() => {
+    try {
+      return sessionStorage.getItem("vivka-welcome") === couponCode;
+    } catch {
+      return false;
+    }
+  });
   const [dock, setDock] = useState(0);
   useEffect(() => {
     const hero = document.getElementById("opening")!,
@@ -766,21 +774,71 @@ export function Story({ p }: { p: Produto }) {
             {film(4)}
           </section>
         )}
-        {preview && (
-          <section className="pair ink coupon">
-            <div>
-              <Gift />
-              <strong>CUPOM DE BOAS-VINDAS</strong>
-              {h(11)}
-              <p>{d.coupon}</p>
-            </div>
-            <fieldset disabled>
-              <input placeholder="Nome" />
-              <input placeholder="WhatsApp" />
-              <button className="action">Liberar meu cupom</button>
-            </fieldset>
-          </section>
-        )}
+        <section className="pair ink coupon">
+          <div>
+            <Gift />
+            <strong>CUPOM DE BOAS-VINDAS</strong>
+            {h(11)}
+            <p>{d.coupon}</p>
+          </div>
+          <div aria-live="polite">
+            {unlocked ? (
+              <div className="coupon-result">
+                <b>Cupom liberado</b>
+                <code>{couponCode}</code>
+                {cta}
+              </div>
+            ) : (
+              <form
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  const field = event.currentTarget.elements.namedItem(
+                    "phone",
+                  ) as HTMLInputElement;
+                  const digits = field.value
+                    .replace(/\D/g, "")
+                    .replace(/^55(?=\d{11}$)/, "");
+                  if (!/^[1-9]{2}9\d{8}$/.test(digits)) {
+                    field.setCustomValidity("Informe seu WhatsApp com DDD.");
+                    field.reportValidity();
+                    return;
+                  }
+                  event.currentTarget.reset();
+                  try {
+                    sessionStorage.setItem("vivka-welcome", couponCode);
+                  } catch {}
+                  setUnlocked(true);
+                }}
+              >
+                <fieldset>
+                  <input
+                    aria-label="Nome"
+                    placeholder="Nome"
+                    autoComplete="given-name"
+                    required
+                    pattern=".*\S.*"
+                    maxLength={90}
+                  />
+                  <input
+                    aria-label="WhatsApp"
+                    name="phone"
+                    placeholder="WhatsApp"
+                    required
+                    type="tel"
+                    autoComplete="tel"
+                    maxLength={22}
+                    onInput={(event) =>
+                      event.currentTarget.setCustomValidity("")
+                    }
+                  />
+                  <button type="submit" className="action">
+                    Liberar meu cupom
+                  </button>
+                </fieldset>
+              </form>
+            )}
+          </div>
+        </section>
         <section id="comprar">
           {h(12)}
           <p>{d.kits}</p>
@@ -804,7 +862,10 @@ export function Story({ p }: { p: Produto }) {
                   <h3>{k.parcela}</h3>ou R$ {k.total} à vista
                   <small>{i ? k.unidade : "R$ " + k.total}</small>
                   <b>{k.economia}</b>
-                  <a className="action" href={k.link}>
+                  <a
+                    className="action"
+                    href={unlocked ? k.link + "?coupon=" + couponCode : k.link}
+                  >
                     Quero {k.label}
                   </a>
                 </article>
@@ -822,14 +883,12 @@ export function Story({ p }: { p: Produto }) {
         </section>
         <section>
           <h2>Perguntas frequentes</h2>
-          {d.faq
-            .filter(([q]) => preview || !q.toLowerCase().includes("cupom"))
-            .map(([q, a]) => (
-              <details key={q}>
-                <summary>{q}?</summary>
-                <p>{a}</p>
-              </details>
-            ))}
+          {d.faq.map(([q, a]) => (
+            <details key={q}>
+              <summary>{q}?</summary>
+              <p>{a}</p>
+            </details>
+          ))}
         </section>
         <section className="ink closing">
           {h(15)}

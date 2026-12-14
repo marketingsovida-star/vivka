@@ -661,3 +661,22 @@
     border-radius: 10px;
   }
 }
+.story.product-page .coupon .action {
+  opacity: 1;
+}
+.story.product-page .coupon-result {
+  text-align: center;
+}
+.story.product-page .coupon-result code {
+  display: block;
+  font-size: clamp(22px, 2.3vw, 32px);
+  letter-spacing: 0.06em;
+  margin: 10px 0 20px;
+}
+.story.product-page .coupon-result .action {
+  display: inline-flex;
+}
+.story.product-page.energy-boost .coupon .action {
+  background: #ffda86;
+  color: #461221;
+}
