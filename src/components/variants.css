@@ -506,7 +506,7 @@
 
 /* Energy Boost */
 .story.product-page.energy-boost .hero figure > img:first-child {
-  object-position: 50% 4%;
+  object-position: 50% 47%;
 }
 .story.energy-boost .hero h1 {
   line-height: 1.04;
@@ -638,9 +638,9 @@
 }
 @media (max-width: 799px) and (max-height: 760px) and (orientation: portrait) {
   .story.energy-boost .hero figure {
-    max-width: 100%;
+    max-width: 54svh;
     width: 100%;
-    height: min(63vw, 35svh);
+    height: min(65vw, 35svh);
     border-radius: 0;
   }
   .story.energy-boost .hero h1 {
@@ -657,7 +657,7 @@
 @media (max-width: 360px) and (max-height: 600px) {
   .story.energy-boost .hero figure {
     height: 30svh;
-    max-width: 48svh;
+    max-width: 46svh;
     border-radius: 10px;
   }
 }
